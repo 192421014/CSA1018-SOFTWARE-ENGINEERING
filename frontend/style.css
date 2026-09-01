@@ -1,0 +1,485 @@
+/* ---------------------------------------------------------------------
+   Manak Sahayak — design tokens
+   Palette: deep gazette-navy + brass/ochre seal accent on a paper ground,
+   evoking an official Indian Standard document rather than a generic SaaS UI.
+------------------------------------------------------------------------ */
+:root {
+  --navy-900: #14213B;
+  --navy-800: #1B2C4C;
+  --navy-700: #24365C;
+  --navy-600: #33486F;
+  --paper: #F5F1E7;
+  --paper-dim: #EDE7D8;
+  --ink: #201C14;
+  --ink-soft: #4A4638;
+  --brass: #B4802B;
+  --brass-deep: #8F631E;
+  --brass-light: #E4C27C;
+  --line: #D9D0B8;
+  --white: #FFFFFF;
+  --ok-green: #3E6B4F;
+
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, monospace;
+
+  --radius: 3px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--brass-light);
+}
+
+/* ---------------------------------------------------------------------
+   Layout
+------------------------------------------------------------------------ */
+.app {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  min-height: 100vh;
+}
+
+/* ---------------------------------------------------------------------
+   Sidebar
+------------------------------------------------------------------------ */
+.sidebar {
+  background: var(--navy-900);
+  color: var(--paper);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  border-right: 1px solid var(--navy-700);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--navy-700);
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--brass-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  color: var(--brass-light);
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.brand-sub {
+  font-size: 11.5px;
+  color: #AEB9CF;
+  margin-top: 3px;
+  line-height: 1.35;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-item {
+  text-align: left;
+  background: none;
+  border: none;
+  color: #C7CEDD;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 500;
+  border-left: 2px solid transparent;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-item:hover {
+  background: var(--navy-800);
+  color: var(--white);
+}
+
+.nav-item.active {
+  background: var(--navy-700);
+  color: var(--white);
+  border-left: 2px solid var(--brass-light);
+}
+
+.sidebar-section {
+  flex: 1;
+}
+
+.sidebar-heading {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8A94AC;
+  margin-bottom: 10px;
+}
+
+.suggestion-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.suggestion-list li {
+  font-size: 13px;
+  color: #D6DAE6;
+  padding: 8px 10px;
+  border: 1px solid var(--navy-700);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+  line-height: 1.35;
+}
+
+.suggestion-list li:hover {
+  border-color: var(--brass-light);
+  color: var(--white);
+}
+
+.sidebar-footer {
+  font-size: 11px;
+  color: #8A94AC;
+  line-height: 1.5;
+  border-top: 1px solid var(--navy-700);
+  padding-top: 16px;
+}
+
+.sidebar-footer .muted {
+  color: #6B7690;
+  margin-top: 2px;
+}
+
+/* ---------------------------------------------------------------------
+   Main / views
+------------------------------------------------------------------------ */
+.main {
+  padding: 40px 56px;
+  max-width: 1000px;
+  width: 100%;
+}
+
+.view { display: none; }
+.view.active { display: block; }
+
+.view-header {
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+
+.view-header h1 {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 500;
+  margin: 0 0 6px 0;
+  color: var(--navy-900);
+}
+
+.view-header p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14.5px;
+}
+
+/* ---------------------------------------------------------------------
+   Chat
+------------------------------------------------------------------------ */
+.chat-window {
+  height: calc(100vh - 320px);
+  min-height: 320px;
+  overflow-y: auto;
+  padding: 4px 4px 20px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.msg {
+  display: flex;
+}
+
+.msg-user { justify-content: flex-end; }
+.msg-bot { justify-content: flex-start; }
+
+.msg-bubble {
+  max-width: 74%;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  font-size: 14.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.msg-bot .msg-bubble {
+  background: var(--white);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-left: 3px solid var(--brass);
+}
+
+.msg-user .msg-bubble {
+  background: var(--navy-800);
+  color: var(--paper);
+  border-radius: var(--radius);
+}
+
+.msg-bubble strong { color: inherit; }
+
+.msg-meta {
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin-top: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sources-box {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.source-chip {
+  border: 1px solid var(--line);
+  background: var(--paper-dim);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.source-chip .src-ref {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--brass-deep);
+  font-weight: 500;
+  margin-right: 6px;
+}
+
+.source-chip .src-title {
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.typing-indicator {
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.chat-input-bar {
+  display: flex;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+
+#chat-input {
+  flex: 1;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 14.5px;
+  font-family: inherit;
+  background: var(--white);
+  color: var(--ink);
+}
+
+#chat-input:focus {
+  outline: none;
+  border-color: var(--brass);
+}
+
+#chat-send {
+  background: var(--navy-900);
+  color: var(--paper);
+  border: none;
+  padding: 0 24px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.15s ease;
+}
+
+#chat-send:hover { background: var(--navy-700); }
+#chat-send:disabled { opacity: 0.5; cursor: default; }
+
+/* ---------------------------------------------------------------------
+   Tool rows (search bars for standards/labs)
+------------------------------------------------------------------------ */
+.tool-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.tool-row input {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-family: inherit;
+  background: var(--white);
+}
+
+.tool-row input:focus {
+  outline: none;
+  border-color: var(--brass);
+}
+
+.tool-row button {
+  background: var(--brass);
+  color: var(--white);
+  border: none;
+  padding: 0 22px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tool-row button:hover { background: var(--brass-deep); }
+
+/* ---------------------------------------------------------------------
+   Card grid (standards / schemes / labs / faqs)
+------------------------------------------------------------------------ */
+.card-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.kb-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+
+.kb-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.kb-card-ref {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--brass-deep);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.kb-card-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--navy-900);
+  margin: 0 0 8px 0;
+}
+
+.kb-card-body {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.kb-card-body p {
+  margin: 0 0 8px 0;
+}
+
+.kb-card-body p:last-child { margin-bottom: 0; }
+
+.kb-card-body b {
+  color: var(--ink);
+}
+
+.kb-tag {
+  display: inline-block;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--paper-dim);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  padding: 3px 8px;
+  border-radius: 20px;
+  margin-top: 10px;
+  margin-right: 6px;
+}
+
+.empty-state {
+  color: var(--ink-soft);
+  font-size: 14px;
+  padding: 30px 0;
+  text-align: center;
+  font-style: italic;
+}
+
+/* ---------------------------------------------------------------------
+   Scrollbar (subtle)
+------------------------------------------------------------------------ */
+.chat-window::-webkit-scrollbar { width: 8px; }
+.chat-window::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; }
+
+/* ---------------------------------------------------------------------
+   Responsive
+------------------------------------------------------------------------ */
+@media (max-width: 860px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+  }
+  .sidebar-section, .sidebar-footer { display: none; }
+  .nav { flex-direction: row; flex-wrap: wrap; }
+  .main { padding: 24px 20px; }
+  .chat-window { height: calc(100vh - 380px); }
+}

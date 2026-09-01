@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Manak Sahayak — BIS Intelligent Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">BIS</div>
+      <div class="brand-text">
+        <div class="brand-title">Manak Sahayak</div>
+        <div class="brand-sub">Indian Standards &amp; BIS Services Assistant</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item active" data-view="chat">Ask the Assistant</button>
+      <button class="nav-item" data-view="standards">Browse Standards</button>
+      <button class="nav-item" data-view="schemes">BIS Schemes</button>
+      <button class="nav-item" data-view="labs">Testing Laboratories</button>
+      <button class="nav-item" data-view="faqs">Consumer FAQs</button>
+    </nav>
+
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Try asking about</div>
+      <ul class="suggestion-list">
+        <li data-q="What is the ISI mark and how do I apply for it?">ISI mark application</li>
+        <li data-q="Which Indian Standard applies to a mixer grinder?">Standard for a mixer grinder</li>
+        <li data-q="How does gold hallmarking work?">Gold hallmarking process</li>
+        <li data-q="Suggest a testing laboratory for electronics products">Labs for electronics</li>
+        <li data-q="Is BIS certification mandatory for packaged drinking water?">Packaged water certification</li>
+      </ul>
+    </div>
+
+    <div class="sidebar-footer">
+      <div>Ministry of Consumer Affairs, Food &amp; Public Distribution</div>
+      <div class="muted">Department of Consumer Affairs · Prototype</div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- Chat view -->
+    <section class="view view-chat active" id="view-chat">
+      <header class="view-header">
+        <h1>Ask about Indian Standards &amp; BIS services</h1>
+        <p>Plain-language answers, backed by IS numbers, clauses and scheme references.</p>
+      </header>
+
+      <div class="chat-window" id="chat-window">
+        <div class="msg msg-bot">
+          <div class="msg-bubble">
+            Namaste! I can help you find applicable Indian Standards, explain BIS certification
+            schemes (ISI, CRS, Hallmarking, FMCS), guide you through licensing and testing
+            requirements, or answer consumer queries. What would you like to know?
+          </div>
+        </div>
+      </div>
+
+      <form class="chat-input-bar" id="chat-form">
+        <input
+          type="text"
+          id="chat-input"
+          placeholder="e.g. What Indian Standard applies to a pressure cooker?"
+          autocomplete="off"
+        />
+        <button type="submit" id="chat-send">Send</button>
+      </form>
+    </section>
+
+    <!-- Standards view -->
+    <section class="view view-standards" id="view-standards">
+      <header class="view-header">
+        <h1>Browse Indian Standards</h1>
+        <p>Search the standards knowledge base, or describe a product to get recommendations.</p>
+      </header>
+
+      <div class="tool-row">
+        <input type="text" id="standards-search" placeholder="Search by keyword, product or IS number…" />
+        <button id="standards-search-btn">Search</button>
+      </div>
+      <div class="tool-row">
+        <input type="text" id="recommend-input" placeholder="Describe your product for a standard recommendation…" />
+        <button id="recommend-btn">Recommend</button>
+      </div>
+
+      <div id="standards-results" class="card-grid"></div>
+    </section>
+
+    <!-- Schemes view -->
+    <section class="view view-schemes" id="view-schemes">
+      <header class="view-header">
+        <h1>BIS Certification Schemes</h1>
+        <p>ISI Mark, Compulsory Registration, Hallmarking, and more.</p>
+      </header>
+      <div id="schemes-results" class="card-grid"></div>
+    </section>
+
+    <!-- Labs view -->
+    <section class="view view-labs" id="view-labs">
+      <header class="view-header">
+        <h1>Testing Laboratories</h1>
+        <p>BIS-recognised and departmental labs by scope and location.</p>
+      </header>
+      <div class="tool-row">
+        <input type="text" id="labs-search" placeholder="Search by product type, city or accreditation…" />
+        <button id="labs-search-btn">Search</button>
+      </div>
+      <div id="labs-results" class="card-grid"></div>
+    </section>
+
+    <!-- FAQs view -->
+    <section class="view view-faqs" id="view-faqs">
+      <header class="view-header">
+        <h1>Consumer &amp; General FAQs</h1>
+        <p>Common questions about certification, hallmarking, and consumer rights.</p>
+      </header>
+      <div id="faqs-results" class="card-grid"></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
